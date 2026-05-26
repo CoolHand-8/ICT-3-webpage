@@ -1,0 +1,196 @@
+/* ------------------------------
+   GLOBAL BEHAVIOUR
+--------------------------------*/
+html {
+  scroll-behavior: smooth;
+}
+
+/* ------------------------------
+   RESET
+--------------------------------*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ------------------------------
+   BASE STYLES
+--------------------------------*/
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #deb887;
+  color: #222;
+  line-height: 1.6;
+}
+
+main {
+  flex: 1;
+}
+
+/* ------------------------------
+   LAYOUT
+--------------------------------*/
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* FLEX LAYOUT (IMPORTANT) */
+.flex-row {
+  display: flex;
+  gap: 2rem;
+}
+
+/* MOBILE STACKING */
+@media (max-width: 768px) {
+  .flex-row {
+    flex-direction: column;
+  }
+}
+
+/* ------------------------------
+   SECTIONS
+--------------------------------*/
+section {
+  padding: 3rem 0;
+}
+
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* ------------------------------
+   IMAGES (CRITICAL FOR MOBILE)
+--------------------------------*/
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ------------------------------
+   TEXT HELPERS
+--------------------------------*/
+.text-center {
+  text-align: center;
+}
+
+.justify {
+  text-align: justify;
+}
+
+/* ------------------------------
+   BUTTONS
+--------------------------------*/
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  background: #0077ff;
+  color: #fff;
+  border-radius: 4px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn:hover {
+  background: #005fcc;
+}
+
+/* ------------------------------
+   FORM ELEMENTS (MOBILE FIX)
+--------------------------------*/
+input, textarea, button {
+  width: 100%;
+  font-size: 1rem;
+}
+
+/* Contact page specific tweaks */
+.quote-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.quote-image .quote {
+  margin: 0;
+  text-align: center;
+}
+
+.quote-image .contact-image {
+  max-width: 640px; /* increased 2x */
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+@media (min-width: 769px) {
+  .quote-image .contact-image {
+    max-width: 440px; /* increased 2x from previous 220px */
+  }
+}
+
+/* ------------------------------
+   SMALL SCREEN TWEAKS
+--------------------------------*/
+@media (max-width: 600px) {
+  section {
+    padding: 2rem 0;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* ------------------------------
+   TABLET-SPECIFIC TWEAKS (769px - 1024px)
+--------------------------------*/
+@media (min-width: 769px) and (max-width: 1024px) {
+  .container {
+    width: 92%;
+    max-width: 1000px;
+  }
+
+  section {
+    padding: 2.5rem 0;
+  }
+
+  .flex-row {
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  /* Slightly larger touch targets for buttons and links */
+  .nav-links a,
+  .btn {
+    padding: 0.8rem 1rem;
+  }
+}
+
+/* Add breathing room under form buttons inside the main container */
+.container form .btn {
+  margin-bottom: 1.25rem;
+}

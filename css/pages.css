@@ -1,0 +1,264 @@
+/* Make all images responsive by default */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover; /* optional, useful for grids */
+}
+
+/* ------------------------------
+   GLOBAL HELPERS (lightweight)
+--------------------------------*/
+.center-block {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ------------------------------
+   HERO SECTION (FIXED)
+--------------------------------*/
+.hero {
+  position: relative;
+  height: 70vh;        /* controlled height */
+  min-height: 400px;   /* prevents it being too small */
+  overflow: hidden;
+}
+
+/* Make image fill hero */
+.hero picture,
+.hero img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero img {
+  object-fit: cover;   /* clean crop */
+}
+
+/* Center text over image */
+.hero-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  color: white;
+  text-align: center;
+  max-width: 700px;
+  padding: 1rem;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-text {
+  z-index: 1;
+}
+
+/* ------------------------------
+   INTRO SECTION
+--------------------------------*/
+.intro {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+/* ------------------------------
+   MORE INFO PAGE
+--------------------------------*/
+.page-content {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.image-block {
+  margin: 2rem 0;
+}
+
+.half-size {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* ------------------------------
+   PHOTO GRID (960px RESPONSIVE SYSTEM)
+--------------------------------*/
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  padding: 2rem 0;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* Images behave consistently */
+.photo-grid img {
+  width: 100%;
+  height: 240px;        /* keeps grid uniform */
+  object-fit: cover;    /* prevents stretching */
+  border-radius: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect (optional but makes it feel modern) */
+.photo-grid img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Mobile tuning */
+.flex-row {
+  display: flex;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .flex-row {
+    flex-direction: column;
+  }
+}
+
+/* ------------------------------
+   PRIMARY ARTICLE (Index page)
+--------------------------------*/
+.primary-article {
+  padding: 2rem 1.5rem;
+}
+
+.primary-article h2,
+.primary-article p {
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: left;
+}
+
+/* ------------------------------
+   BIO PAGE
+--------------------------------*/
+.bio-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;              /* prevents overflow */
+  gap: 50px;
+  padding: 60px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* IMAGE SIDE */
+.bio-image {
+  flex: 1 1 250px;
+  display: flex;
+  justify-content: center;
+}
+
+.bio-image img {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* TEXT BOX */
+.bio-text-box {
+  flex: 1 1 400px;
+  max-width: 650px;
+  padding: 30px 35px;
+  background: #f4f6f8;
+  border-left: 6px solid #1c4eaa;
+  border: 1px solid #d0d4d9;
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px);
+  background-size: 22px 22px;
+
+  line-height: 1.6;
+}
+
+/* TITLE */
+.bio-text-box h1 {
+  font-family: "Courier New", monospace;
+  font-size: 1.6rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #1c4eaa;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ------------------------------
+   BIO RESPONSIVE
+--------------------------------*/
+@media (max-width: 768px) {
+  .bio-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+  }
+
+  .bio-text-box {
+    padding: 25px;
+  }
+
+  .bio-image img {
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: 40vh;
+    min-height: 220px;
+  }
+
+  .hero-text {
+    max-width: 90%;
+    padding: 0.8rem;
+  }
+}
+
+/* Tablet hero and grid tuning */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero {
+    height: 55vh;
+    min-height: 300px;
+  }
+
+  .hero-text {
+    max-width: 620px;
+    padding: 1rem 1.2rem;
+  }
+
+  .photo-grid img {
+    height: 280px;
+  }
+
+  .bio-container {
+    gap: 40px;
+  }
+}

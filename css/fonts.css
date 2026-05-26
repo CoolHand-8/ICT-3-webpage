@@ -1,0 +1,47 @@
+/* ------------------------------------
+   FONT IMPORTS
+-------------------------------------*/
+
+/* Google Fonts (clean, modern combo) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap');
+
+/* ------------------------------------
+   FONT VARIABLES
+-------------------------------------*/
+:root {
+  --font-body: 'Inter', Arial, Helvetica, sans-serif;
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-mono: 'Courier New', monospace;
+}
+
+/* ------------------------------------
+   GLOBAL FONT SETTINGS
+-------------------------------------*/
+body {
+  font-family: var(--font-body);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Optional: nav styling */
+nav a {
+  font-family: var(--font-body);
+  font-weight: 500;
+}
+
+/* Optional: logo styling */
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* Optional: code / sci-fi / “bio style” text */
+code, pre {
+  font-family: var(--font-mono);
+}
